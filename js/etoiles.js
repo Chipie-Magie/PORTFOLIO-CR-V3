@@ -65,7 +65,14 @@ window.addEventListener("orientationchange", () => {
 });
 
 function animate() {
-  ctx.fillStyle = "#04177d";
+  const gradient = ctx.createLinearGradient(0, 0, 0, h);
+
+  gradient.addColorStop(0, "#010f54");
+  gradient.addColorStop(0.55, "#3D5589");
+  gradient.addColorStop(0.75, "#8685C0");
+  gradient.addColorStop(1, "#BBABBF");
+
+  ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, w, h);
 
   for (let star of stars) {

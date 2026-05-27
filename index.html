@@ -1,159 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cindy Rousseville Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C.R Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-</head>
+  <body>
+    <!-- Le canvas du fond étoilé -->
+    <canvas id="universe"></canvas>
 
-<body>
-  <!-- Le canvas du fond étoilé -->
-  <canvas id="universe"></canvas>
+    <!-- HEADER -->
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#cr">Accueil</a></li>
+          <li><a href="#infos">Infos</a></li>
+          <li><a href="#projets">Réalisations</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
 
-  <!-- Le canvas avion -->
+    <!-- MAIN -->
+    <main>
+      <!-- Section CR -->
+      <section class="cr" id="cr">
+        <h1>Cindy<br />Rousseville</h1>
+        <h2>Développeuse Web / Mobile</h2>
+        <h3>Explorons ensemble de nouveaux univers digitaux</h3>
 
-  <canvas id="planeCanvas"></canvas>
+        <!-- Test ajout CTA -->
+        <div class="hero-actions">
+          <a href="#projets" class="btn-main"> Voir mes projets </a>
 
-  <!-- HEADER -->
-  <header>
-    <nav>
-      <ul>
-        <li><a href="#cr">Accueil</a></li>
-        <li><a href="#infos">Infos</a></li>
-        <li><a href="#projets">Réalisations</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+          <a href="#contact" class="btn-secondary"> Contact </a>
+        </div>
 
-  <!-- MAIN -->
-  <main>
-    <!-- Section CR -->
-    <section class="cr" id="cr">
-      <h1>Cindy<br />Rousseville</h1>
-      <h2>Développeuse Web / Mobile</h2>
-      <h3>Bienvenue dans mon univers numérique</h3>
+        <!-- avatar astronaute -->
+        <div class="avatar-wrapper">
+          <div id="avatar-2d"></div>
+        </div>
+      </section>
 
-      <!-- Arrow right -->
-      <a href="#infos">
-        <div class="arrow-right-prompt">
-          <div class="arrow-right-container">
-            <div class="arrow-right">
-              <div></div>
+      <!-- Section INFOS -->
+      <section id="infos" class="infos">
+        <h1>Présentation</h1>
+        <p>
+          Je suis passionnée par le développement web/mobile. Je transforme des
+          idées complexes en expériences digitales simples et intuitives.
+        </p>
+        <p>
+          Mon objectif ? Que chaque projet ne soit pas seulement fonctionnel,
+          mais aussi vivant et interactif.
+        </p>
+        <h2>Technologies que j'utilise</h2>
+        <p><b>Front-end :</b> HTML, CSS, JS</p>
+        <p><b>Back-end :</b> PHP</p>
+        <p><b>Outils :</b> Wordpress, Git, Figma, VS Code</p>
+      </section>
+
+      <!-- Section PROJETS -->
+      <section class="projets" id="projets">
+        <h1>Voici quelques-uns de mes projets récents :</h1>
+
+        <div class="caroussel">
+          <div class="cards" style="--quantity: 4">
+            <div class="card" style="--position: 1">
+              <a
+                href="https://chipie-magie.github.io/coeur-linker/"
+                target="_blank"
+                rel="noopener"
+              ></a>
+              <img src="img/captureCoeurLinker.JPG" alt="Projet Coeur Linker" />
             </div>
-            <div class="arrow-right">
-              <div></div>
+            <div class="card" style="--position: 2">
+              <a
+                href="https://ton-site-projet.fr"
+                target="_blank"
+                rel="noopener"
+              ></a>
+              <img
+                src="img/CaptureCrimePlaylist.JPG"
+                alt="Projet CrimePlaylist"
+              />
+            </div>
+            <div class="card" style="--position: 3">
+              <a
+                href="https://ton-site-projet.fr"
+                target="_blank"
+                rel="noopener"
+              ></a>
+              <img
+                src="img/captureCoquilletteStory.JPG"
+                alt="ProjetCoquilletteStory"
+              />
+            </div>
+            <div class="card" style="--position: 4">
+              <a
+                href="https://ton-site-projet.fr"
+                target="_blank"
+                rel="noopener"
+              ></a>
+              <img src="img/captureCoeurLinker.JPG" alt="" />
             </div>
           </div>
         </div>
-      </a>
+      </section>
 
-      <!-- Avatar -->
-
-      <div id="avatar-container"></div>
-    </section>
-
-    <!-- Section INFOS -->
-    <section id="infos" class="infos">
-      <h1>Présentation</h1>
-      <!-- <h3>Approche :</h3> -->
-      <!-- <p>
-        Je transforme des idées complexes en expériences digitales simples et intuitives.
-      </p>
-      <p>
-        Chaque projet raconte une histoire et engage l’utilisateur. -->
-      <!-- </p> -->
-      <p>
-        Je suis passionnée par le développement web/mobile. Je transforme des idées complexes en
-        expériences digitales simples et intuitives.
-      </p>
-      <p>Mon objectif ? Que chaque projet ne soit pas seulement fonctionnel,
-        mais aussi vivant et interactif.</p>
-      <h2>Technologies que j'utilise</h2>
-      <p><b>Front-end :</b> HTML, CSS, JS</p>
-      <p><b>Back-end :</b> PHP</p>
-      <p><b>Autres / Outils :</b> Git, Figma, VS Code, Wordpress</p>
-
-      <!-- <p>
-        Mon objectif ? Que chaque projet ne soit pas seulement fonctionnel,
-        mais aussi vivant et interactif, et qu’il raconte une histoire que les
-        utilisateurs peuvent explorer.
-      </p> -->
-    </section>
-
-    <!-- Section PROJETS -->
-    <section class="projets" id="projets">
-      <h1>Voici quelques-uns de mes projets récents :</h1>
-
-      <div class="caroussel">
-        <div class="cards" style="--quantity: 4">
-          <div class="card" style="--position: 1">
-            <a href="https://ton-site-projet.fr" target="_blank" rel="noopener"></a>
-            <img src="img/capture-1.JPG" alt="" />
-          </div>
-          <div class="card" style="--position: 2">
-            <a href="https://ton-site-projet.fr" target="_blank" rel="noopener"></a>
-            <img src="img/capture-1.JPG" alt="" />
-          </div>
-          <div class="card" style="--position: 3">
-            <a href="https://ton-site-projet.fr" target="_blank" rel="noopener"></a>
-            <img src="img/capture-1.JPG" alt="" />
-          </div>
-          <div class="card" style="--position: 4">
-            <a href="https://ton-site-projet.fr" target="_blank" rel="noopener"></a>
-            <img src="img/capture-1.JPG" alt="" />
-          </div>
+      <section id="contact" class="contact">
+        <h1>Besoin d’un développeur pour votre projet web ou mobile ?</h1>
+        <p>
+          Vous souhaitez créer un site internet, développer une application
+          mobile, moderniser une interface ou simplement obtenir des conseils
+          pour votre projet digital ?
+        </p>
+        <p>
+          Je suis à votre écoute pour vous accompagner et concrétiser vos idées.
+        </p>
+        <div class="contact-actions">
+          <a href="tel:+33659649117"
+            ><i class="fa-solid fa-phone"></i> 06 59 64 91 17</a
+          ><br />
+          <a href="mailto:contact@cindyrousseville.fr"
+            ><i class="fa-solid fa-envelope"></i> contact@cindyrousseville.fr</a
+          >
         </div>
-      </div>
-    </section>
 
-    <section id="contact" class="contact">
-      <h1>Besoin d’un développeur pour votre projet web ou mobile ?</h1>
-      <p>
-        Vous souhaitez créer un site internet, développer une application
-        mobile, moderniser une interface ou simplement obtenir des conseils
-        pour votre projet digital ?
-      </p>
-      <p>
-        Je suis à votre écoute pour vous accompagner et
-        concrétiser vos idées.
-      </p>
-      <div class="contact-actions">
-        <a href="tel:+33659649117"><i class="fa-solid fa-phone"></i> 06 59 64 91 17</a><br>
-        <a href="mailto:contact@cindyrousseville.fr"><i class="fa-solid fa-envelope"></i>
-          contact@cindyrousseville.fr</a>
-      </div>
-    </section>
-  </main>
+        <div class="arrow-up">
+          <a href="#cr" class="arrow-up">
+            <i class="fa-solid fa-arrow-up"></i>
+          </a>
+        </div>
+      </section>
+    </main>
 
-  <!-- NAV DOTS -->
-  <nav class="dots" aria-hidden="false">
-    <button data-target="#cr" class="dot active" aria-label="Section 1"></button>
-    <button data-target="#infos" class="dot" aria-label="Section 2"></button>
-    <button data-target="#projets" class="dot" aria-label="Section 3"></button>
-    <button data-target="#contact" class="dot" aria-label="Section 4"></button>
-  </nav>
+    <footer>
+      <p>© Cindy Rousseville 2026</p>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </footer>
 
-  <footer>
-    <p>© Cindy Rousseville 2025</p>
-    <a href="mentions-legales.html">Mentions légales</a>
-  </footer>
+    <script src="js/etoiles.js"></script>
+    <script src="js/sections.js"></script>
 
-  <script src="js/etoiles.js"></script>
-  <script src="js/sections.js"></script>
-  <script src="js/arrow.js"></script>
-  <script src="js/plane.js"></script>
+    <!-- Three.js -->
+    <script src="https://unpkg.com/three@0.155.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.155.0/examples/js/loaders/GLTFLoader.js"></script>
 
-  <!-- Three.js -->
-  <script src="https://unpkg.com/three@0.155.0/build/three.min.js"></script>
-  <script src="https://unpkg.com/three@0.155.0/examples/js/loaders/GLTFLoader.js"></script>
-
-  <script src="js/avatar.js"></script>
-</body>
-
+    <script src="js/avatar.js"></script>
+    <script src="https://unpkg.com/lottie-web/build/player/lottie.min.js"></script>
+    <script src="js/astronaute.js"></script>
+  </body>
 </html>

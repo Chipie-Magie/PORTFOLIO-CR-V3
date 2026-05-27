@@ -2,10 +2,10 @@
 
 // Associe chaque section à une couleur de dot personnalisée
 const sectionColors = {
-  "#cr": "#00eade",
-  "#infos": "#ffd166",
-  "#projets": "#fa13a1",
-  "#contact": "#e75c28",
+  "#cr": "#E1CFD5",
+  "#infos": "#E1CFD5",
+  "#projets": "#E1CFD5",
+  "#contact": "#E1CFD5",
 };
 
 // Sélection des sections et des dots
@@ -59,10 +59,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.querySelectorAll("header nav ul li a");
 
   const sectionColors = {
-    cr: "#00eade", // section 1
-    infos: "#ffe128", // section 2
-    projets: "#fa13a1", // section 3
-    contact: "#e75c28", // section 4
+    cr: "#DFDFDF", // section 1
+    infos: "#DFDFDF", // section 2
+    projets: "#DFDFDF", // section 3
+    contact: "#DFDFDF", // section 4
   };
 
   const observer = new IntersectionObserver(
@@ -96,3 +96,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
   sections.forEach((section) => observer.observe(section));
 });
+

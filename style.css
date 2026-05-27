@@ -46,17 +46,22 @@ a {
 }
 
 h1 {
+  color: #d77bc1;
   margin-top: 0;
   font-size: 2.3em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
 h2 {
+  color: #ffe88c;
   font-size: 1.6em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
 h3 {
   color: rgb(198, 196, 196);
   font-size: 1.5em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
 /* HEADER */
@@ -66,21 +71,41 @@ header {
   width: 97%;
   margin: 2em auto 0;
   border: 1px solid rgba(100, 150, 255, 0.3);
-  box-shadow: 0 0 20px rgba(100, 150, 255, 0.3),
+  box-shadow:
+    0 0 20px rgba(100, 150, 255, 0.3),
     0 0 40px rgba(100, 150, 255, 0.1);
   animation: float 5s ease-in-out infinite;
+  /* animation d’apparition */
+  opacity: 0;
+  animation:
+    headerFadeIn 1.2s ease-out forwards,
+    float 5s ease-in-out infinite;
+  animation-delay: 0.5s, 1.2s;
 }
 
 /* Animation flottante */
 @keyframes float {
-
   0%,
   100% {
     transform: translateY(0);
   }
 
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-13px);
+  }
+}
+
+/* Animation d'apparition */
+
+@keyframes headerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -95,6 +120,14 @@ li {
   text-align: center;
 }
 
+p {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+header a {
+  font-weight: bold;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
 
 header nav a.active-link {
   font-size: 2em;
@@ -108,34 +141,17 @@ header nav a.active-link {
 
 main {
   position: relative;
-  /* reste dans sa position fixe sur la page */
   top: 0;
-  /* pas de déplacement :*/
-  height: 30em;
-  /* hauteur fixe (ou ce que tu veux) */
-  /* overflow-y: auto; */
-  /* scroll horizontal */
+  height: 35em;
   overflow-x: auto;
-  /* le contenu scroll à l’intérieur */
-  /* margin: 2em 0 0.5em; */
-  padding: 0 1.5em;
-
-  /* Ajout */
-  display: flex;
-  /* pas de scroll vertical sur main lui-même */
   overflow-y: hidden;
-  /* snap horizontal */
-  scroll-snap-type: x mandatory;
-  /* hauteur fenêtre moins header (~2em top + padding) */
-  /* height: calc(100vh - 4em); */
-
-  /* supprime scrollbar Firefox */
   scrollbar-width: none;
-
   scroll-behavior: smooth;
-  /* déjà implicite */
   -webkit-overflow-scrolling: auto;
-  /* plutôt que touch pour iOS */
+  display: block;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
 }
 
 /* supprime scrollbar Chrome, Safari, Edge */
@@ -143,223 +159,160 @@ main::-webkit-scrollbar {
   display: none;
 }
 
-/* Chaque section devient un slide horizontal */
 main section {
   flex-shrink: 0;
   /* empêche de rétrécir */
   width: 100vw;
   /* largeur de la fenêtre */
   height: 100%;
-  /* autorise le scroll vertical : */
-  /* overflow-y: auto; */
-  /* Empeche le scroll vertical : */
   overflow-y: hidden;
-  /* scroll vertical interne */
   scroll-snap-align: start;
-  /* alignement snap */
   scroll-snap-stop: always;
-  /* <-- empêche de sauter deux sections */
   padding: 1.5em;
   box-sizing: border-box;
-}
-
-/* DOTS */
-
-/* POSITION ANTERIEURE DES DOTS */
-/* .dots {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  margin: 1em 2.5em;
-} */
-
-/* TEST DES DOTS EN POSITION FIXE pour qu'ils ne passent pas sous le footer */
-.dots {
-  position: fixed;
-  /* reste visible à l’écran */
-  bottom: 6em;
-  /* espace au-dessus du footer */
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 3em;
-  z-index: 100;
-  /* juste au-dessus du contenu */
-  /* Ajout des traits */
-  align-items: center;
-}
-
-/* ======== STYLE DE BASE D’UN DOT ======== */
-.dot {
-  all: unset;
-  /* supprime le style navigateur */
-  width: 1.5em;
-  /* Diamètre du cercle */
-  height: 1.5em;
-  /* Diamètre du cercle */
-  border-radius: 50%;
-  /* Rend le dot parfaitement rond */
-  border: 1px solid rgba(100, 150, 255, 0.4);
-  /* Bordure bleutée semi-transparente */
-  cursor: pointer;
-  /* Affiche la main au survol */
-  transition: all 0.3s ease;
-  /* Adoucit les changements de couleur/ombre au survol ou activation */
-  /* Ajout des traits */
   position: relative;
-
-  /* HALO LUMINEUX */
-  box-shadow: 0 0 8px rgba(0, 222, 255, 0.5),
-    0 0 16px rgba(0, 222, 255, 0.2);
+  overflow: hidden;
+  background-clip: padding-box;
 }
 
-/* TRAIT ENTRE LES DOTS */
-.dot:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  width: 3em;
-  /* longueur du trait */
-  height: 1px;
-  /* finesse */
-  background: rgba(100, 150, 255, 0.3);
-  transform: translateY(-50%);
-  pointer-events: none;
+/* SECTIONS ---------------------------------------------------*/
 
-  /* HALO LUMINEUX */
-  box-shadow: 0 0 8px rgba(0, 222, 255, 0.5),
-    0 0 16px rgba(0, 222, 255, 0.2);
+/* CR ---------------------------------------------------------*/
+
+/* Test mise en page des titres */
+.cr {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
-
-/* SECTION */
-
-/* CR */
+/* Fin test */
 
 .cr h1 {
-  color: #fa13a1;
   margin: 0.5em 0 1em;
 }
 
 .cr h2 {
-  color: #ffe128;
   margin-bottom: 1em;
 }
 
 .cr h3 {
-  color: rgb(198, 196, 196);
+  color: #dfdfdf;
   margin: 2em 0 1em;
   text-align: center;
 }
 
-/* ARROW RIGHT */
-.arrow-right-prompt {
-  position: absolute;
-  z-index: 998;
-  right: -20px;
-  top: 80%;
-  margin-left: -80px;
-  width: 100px;
-  height: 50px;
-}
+/* Test ajout CTA  */
 
-.arrow-right-container {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  margin-left: -40px;
-  animation-name: bounce;
-  animation-duration: 3s;
-  animation-iteration-count: infinite;
+.hero-actions {
   display: flex;
-
-  animation-timing-function: ease-in-out;
-  /* mouvement plus doux */
-
-  /* border: 2px solid green; */
+  gap: 1em;
+  margin: 1.5em 0 2em;
+  z-index: 20;
 }
 
-.arrow-right {
-  animation-name: opacity;
-  animation-duration: 3s;
-  animation-iteration-count: infinite;
+.btn-main {
+  padding: 0.9em 1.6em;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d77bc1, #8685c0);
+
+  color: white;
+  font-weight: bold;
+
+  box-shadow: 0 0 20px rgba(215, 123, 193, 0.25);
+
+  transition: 0.3s ease;
 }
 
-.arrow-right:last-child {
-  animation-direction: reverse;
-  margin-left: 4px;
+.btn-main:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 28px rgba(215, 123, 193, 0.45);
 }
 
-.arrow-right>div {
-  width: 26px;
-  height: 26px;
-  border-top: 5px solid #bebebe;
-  border-right: 5px solid #858383;
-  transform: rotate(45deg) translateX(1px);
+.btn-secondary {
+  padding: 0.9em 1.6em;
+  border-radius: 999px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  background: rgba(255, 255, 255, 0.05);
+
+  backdrop-filter: blur(10px);
+
+  color: #dfdfdf;
 }
 
+/* Fin test */
+/* Test avatar astronaute */
 
-@keyframes opacity {
-  0% {
+.avatar-wrapper {
+  z-index: 10;
+  pointer-events: none;
+  /* test bas dégradé */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 40%,
+    rgba(0, 0, 0, 0.6) 50%,
+    rgba(0, 0, 0, 0.2) 58%,
+    rgba(0, 0, 0, 0) 65%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 40%,
+    rgba(0, 0, 0, 0.6) 50%,
+    rgba(0, 0, 0, 0.2) 58%,
+    rgba(0, 0, 0, 0) 65%
+  );
+}
+
+@keyframes fadeInUp {
+  from {
     opacity: 0;
+    transform: translateY(20px);
+    /* descend un peu au départ */
   }
 
-  10% {
-    opacity: 0.1;
-  }
-
-  20% {
-    opacity: 0.2;
-  }
-
-  30% {
-    opacity: 0.3;
-  }
-
-  40% {
-    opacity: 0.4;
-  }
-
-  50% {
-    opacity: 0.5;
-  }
-
-  60% {
-    opacity: 0.6;
-  }
-
-  70% {
-    opacity: 0.7;
-  }
-
-  80% {
-    opacity: 0.8;
-  }
-
-  90% {
-    opacity: 0.9;
-  }
-
-  100% {
+  to {
     opacity: 1;
+    transform: translateY(0);
+    /* remonte à sa position normale */
   }
 }
 
-@keyframes bounce {
-  0% {
-    transform: translateX(0);
-  }
-
-  100% {
-    transform: translateX(30px);
-  }
+/* test halo spacial */
+#avatar-2d {
+  filter: drop-shadow(0 0 15px rgba(12, 12, 12, 0.35));
 }
 
-/* Section INFOS */
-
-.infos h1 {
-  color: #00eade;
+.cr h1,
+.cr h2,
+.cr h3 {
+  opacity: 0;
+  /* invisible au départ */
+  animation: fadeInUp 1.1s ease-out forwards;
+  /* durée 1s */
 }
+
+.cr h1 {
+  animation-delay: 0.7s;
+  /* h1 apparaît en premier */
+}
+
+.cr h2 {
+  animation-delay: 0.9s;
+  /* h2 après un petit délai */
+}
+
+.cr h3 {
+  animation-delay: 1.1s;
+  /* p après h2 */
+}
+
+/* Section INFOS ------------------------------------------------ */
 
 .infos p {
   color: rgb(198, 196, 196);
@@ -368,14 +321,12 @@ main section {
 }
 
 .infos h2 {
-  color: #fa13a1;
   font-size: 1.5em;
 }
 
-/* Section PROJETS */
+/* Section PROJETS --------------------------------------------- */
 
 .projets h1 {
-  color: #ffe128;
   font-size: 1.9em;
 }
 
@@ -419,7 +370,10 @@ main section {
   /* est à 0px des 4 directions (haut, gauche, droite, bas) */
   inset: 0 0 0 0;
   /* position sur l'axe z (axe de profondeur)*/
-  transform: rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg)) translateZ(120px);
+  transform: rotateY(
+      calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg)
+    )
+    translateZ(120px);
 }
 
 .card img {
@@ -427,7 +381,7 @@ main section {
   height: 100%;
   /* éviter la distorsion */
   object-fit: cover;
-  border-radius: 5px;
+  border-radius: 10px;
 }
 
 /* Ouvrir le site lors du toucher sur la carte */
@@ -447,64 +401,63 @@ main section {
   pointer-events: none;
 }
 
-/* SECTION CONTACT */
+/* SECTION CONTACT -------------------------------------------- */
 
 .contact h1 {
-  color: #fa13a1;
   font-size: 1.6em;
-}
-
-.contact h2 {
-  color: rgb(198, 196, 196);
-  text-align: center;
 }
 
 .contact p {
   color: rgb(198, 196, 196);
   font-size: 1.1em;
   margin-top: 1.5em;
+  line-height: 1.5;
 }
 
 .fa-phone,
 .fa-envelope {
-  color: #ffe128;
+  color: #ffe88c;
   font-size: 1.5em;
   margin: 0.5em 1em 0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
-.contact a {
-  color: #ffe128;
+.contact-actions a {
+  color: #ffe88c;
   font-size: 1.2em;
   font-weight: bold;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
-/* FOOTER */
+.arrow-up {
+  text-align: right;
+  color: #e1cfd5;
+  font-size: 1.5em;
+  margin: 1.5em 0.5em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
 
-/* footer précédent : */
-/* footer {
-  display: flex;
-  justify-content: space-around;
-  text-align: center;
-  color: rgba(100, 150, 255, 0.3);
-  border-top: 1px solid rgba(100, 150, 255, 0.3);
-} */
+/* FOOTER ------------------------------------------------------*/
 
-/* TEST FOOTER : afficher un footer fixe sur toutes les sections (sans scroll vertical) */
 footer {
   display: flex;
   justify-content: space-around;
   text-align: center;
-  color: rgba(100, 150, 255, 0.3);
-  border-top: 1px solid rgba(100, 150, 255, 0.3);
+  color: #e1cfd5;
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  background: rgba(10, 20, 40, 0.6);
-  backdrop-filter: blur(6px);
-  border-top: 1px solid rgba(100, 150, 255, 0.3);
   padding: 0.8em 0;
   z-index: 1000;
+  background: linear-gradient(
+    to top,
+    rgba(148, 154, 156, 0.5),
+    rgba(128, 132, 141, 0.3)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 footer p {
@@ -512,44 +465,52 @@ footer p {
 }
 
 footer a {
-  color: rgba(100, 150, 255, 0.3);
+  color: #e1cfd5;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
-/* CANVAS AVION */
+/* Responsive */
 
-#planeCanvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -998;
-  /* juste au-dessus des étoiles */
-  pointer-events: none;
-}
+@media (min-width: 480px) and (max-width: 768px) {
+  header a {
+    font-size: 1.7em;
+  }
 
-/* AVATAR */
+  .cr h1,
+  h2 {
+    text-align: center;
+  }
 
-/* === AVATAR 3D === */
+  .avatar-wrapper {
+    height: 390px;
+  }
 
-#avatar-container {
-  position: absolute;
-  right: 6%;
-  bottom: 15%;
-  width: 300px;
-  height: 400px;
-  pointer-events: none;
-  z-index: 5;
-}
+  .infos h1,
+  h2 {
+    text-align: center;
+  }
 
-/* responsive mobile */
-@media (max-width: 768px) {
-  #avatar-container {
-    position: relative;
-    margin: 2em auto 0;
-    right: auto;
-    bottom: auto;
-    width: 220px;
-    height: 300px;
+  .projets h1 {
+    text-align: center;
+  }
+
+  .cards {
+    width: 200px;
+    height: 320px;
+    /* A 10% du bord haut */
+    top: 15%;
+  }
+
+  .card {
+    transform: rotateY(
+        calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg)
+      )
+      translateZ(190px);
+  }
+
+  .contact h1,
+  .contact p,
+  .contact-actions {
+    text-align: center;
   }
 }
