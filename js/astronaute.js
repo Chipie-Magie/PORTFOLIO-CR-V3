@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const DURATION = 4500;
   const START_DELAY = 400;
   const START_TOP = 2;
-  const END_TOP = 55;
+  const END_TOP = 45;
 
   let startTime = null;
   const revealed = { h1: false, h2: false, h3: false, cta: false };
@@ -38,11 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const progress = Math.min(elapsed / DURATION, 1);
 
     // Fade-in de l'astronaute sur les 15 premières % de l'animation
-    if (progress < 0.15) {
-      avatar.style.opacity = String(progress / 0.15);
-    } else {
-      avatar.style.opacity = "1";
-    }
 
     const eased = 1 - Math.pow(1 - progress, 3);
     const currentTop = START_TOP + (END_TOP - START_TOP) * eased;
