@@ -15,9 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const cta = section.querySelector(".hero-actions");
 
   const DURATION = 4500;
-  const START_DELAY = 400;
+  const START_DELAY = 500;
   const START_TOP = 2;
-  const END_TOP = 45;
+  const END_TOP = 60;
 
   let startTime = null;
   const revealed = { h1: false, h2: false, h3: false, cta: false };

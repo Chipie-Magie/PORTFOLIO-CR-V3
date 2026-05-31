@@ -58,23 +58,24 @@ p {
 }
 
 h1 {
-  font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  font-size: clamp(1.7rem, 1.5rem + 4vw, 5rem);
   color: #d77bc1;
 }
 
 h2 {
-  font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+  font-size: clamp(1.2rem, 1.2rem + 2vw, 3rem);
   color: #d77bc1;
 }
 
 h3 {
-  font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem);
+  font-size: clamp(1rem, 1rem + 1vw, 1.8rem);
   color: #ffe88c;
 }
 
 p {
   color: rgb(198, 196, 196);
   font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem);
+  max-width: 70ch;
   line-height: 1.6;
 }
 
@@ -146,27 +147,33 @@ main {
   overflow-y: auto;
   margin: 2rem auto 0;
   scroll-snap-type: y proximity; /* proximity = non-agressif, contrairement à mandatory */
+  margin-top: 0;
 }
 
 main section {
-  width: 100%;
+  width: min(100%, 1200px);
   min-height: 100%;
-  scroll-snap-align: start;
+  margin-inline: auto;
   padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 5vw, 4rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  scroll-snap-align: start;
 }
 
 /***************************************************** SECTION CR **********************************************/
 
 .cr {
+  position: relative;
   display: flex;
   flex-direction: column;
-  /* justify-content: flex-start; */
-  position: relative; /* ajout test affichage avatar uniquement sur section cr
-  /* justify-content: space-between; */
   align-items: center;
+  text-align: center;
+  gap: clamp(0.8rem, 2vh, 1.5rem);
+  overflow: hidden;
+}
+
+.cr h1,
+.cr h2,
+.cr h3 {
+  margin-top: 0;
 }
 
 .cr h2 {
@@ -182,8 +189,6 @@ main section {
 .hero-actions {
   display: flex;
   gap: 1em;
-  margin: 1em 0 1.2em;
-  /* margin-top: auto; */
   z-index: 20;
 }
 
@@ -229,13 +234,15 @@ main section {
 .btn-main,
 .btn-secondary {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  margin-top: 5rem;
 }
 
 /* Avatar astronaute */
 
 .avatar-wrapper {
-  z-index: 10;
   position: absolute;
+  z-index: 10;
+
   pointer-events: none;
   opacity: 0;
   animation: avatarFadeIn 1s ease 0.4s forwards;
@@ -265,6 +272,8 @@ main section {
 }
 
 #avatar-2d {
+  width: clamp(300px, 30vw, 450px);
+  height: auto;
   filter: drop-shadow(0 0 15px rgba(12, 12, 12, 0.35));
 }
 
@@ -274,11 +283,17 @@ main section {
 .cr h2,
 .cr h3,
 .hero-actions {
+  position: relative;
+  z-index: 30;
   opacity: 0;
   transform: translateY(20px);
   transition:
     opacity 0.7s ease,
     transform 0.7s ease;
+}
+
+.cr h3 {
+  margin-bottom: 2rem;
 }
 
 .cr h1.visible,
@@ -382,7 +397,7 @@ footer {
   color: #e1cfd5;
   width: 100%;
   padding: 1em 0;
-  margin-top: auto;
+  margin: 0;
   background: linear-gradient(
     to top,
     rgba(148, 154, 156, 0.5),
